@@ -1,0 +1,3894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harvard University — Excellence in Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --harvard-red: #A51C30;
+            --harvard-red-dark: #7a1522;
+            --harvard-gold: #C4A44A;
+            --harvard-dark: #0a0a0a;
+            --harvard-gray: #8a8a8a;
+            --harvard-light: #f7f7f5;
+            --harvard-white: #ffffff;
+            --harvard-border: #e5e5e5;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.18);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--harvard-white);
+            color: var(--harvard-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--harvard-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--harvard-red);
+            border-radius: 3px;
+        }
+
+        /* ─── HARVARD SHIELD SVG LOGO ─── */
+        .harvard-shield {
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ─── FIXED TOP-LEFT LOGO ─── */
+        #fixed-logo {
+            position: fixed;
+            top: 12px;
+            left: 14px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 6px 14px 6px 8px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.14);
+            border: 1px solid rgba(230, 230, 230, 0.8);
+            transition: box-shadow var(--transition), transform var(--transition), background var(--transition);
+        }
+        #fixed-logo:hover {
+            box-shadow: 0 6px 28px rgba(165, 28, 48, 0.22);
+            transform: translateY(-1px);
+        }
+        .fl-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .fl-text .fl-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--harvard-dark);
+            letter-spacing: -0.2px;
+        }
+        .fl-text .fl-sub {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--harvard-gray);
+            margin-top: 1px;
+        }
+
+        /* ─── NAVBAR ─── */
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--harvard-border);
+            transition: box-shadow var(--transition);
+        }
+        #navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 36px 10px 86px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-link {
+            display: block;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #444;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+        .nav-link:hover {
+            background: var(--harvard-light);
+            color: var(--harvard-red);
+        }
+        .nav-link.active {
+            color: var(--harvard-red);
+        }
+        .nav-cta {
+            margin-left: 12px;
+            padding: 9px 20px;
+            background: var(--harvard-red);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-cta:hover {
+            background: var(--harvard-red-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(165, 28, 48, 0.3);
+        }
+        .nav-hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger-line {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--harvard-dark);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 20px 16px;
+            border-top: 1px solid var(--harvard-border);
+        }
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        /* ─── ANNOUNCEMENT BAR ─── */
+        .announce-bar {
+            background: linear-gradient(90deg, var(--harvard-red-dark), var(--harvard-red));
+            color: white;
+            text-align: center;
+            padding: 10px 2rem;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 1001;
+        }
+        .announce-bar a {
+            color: #ffd0d8;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .announce-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* ─── HERO ─── */
+        #home {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--harvard-dark);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-color: #1a1a1a;
+            background-image:
+                linear-gradient(145deg, rgba(8, 8, 8, 0.92) 0%, rgba(165, 28, 48, 0.40) 45%, rgba(8, 8, 8, 0.90) 100%),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&h=900&fit=crop&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            animation: heroZoom 24s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        /* Fallback if image fails */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #0a0a0a;
+            opacity: 0.2;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(165, 28, 48, 0.20) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(165, 28, 48, 0.10) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes heroZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.07);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 7rem 2.5rem 3rem;
+            width: 100%;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(165, 28, 48, 0.22);
+            border: 1px solid rgba(165, 28, 48, 0.45);
+            color: #ffb3be;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 7px 16px;
+            border-radius: 100px;
+            margin-bottom: 1.75rem;
+            backdrop-filter: blur(4px);
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #ff6b85;
+            border-radius: 50%;
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.75);
+            }
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.06;
+            max-width: 850px;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 40px rgba(0, 0, 0, 0.3);
+        }
+        .hero-title .accent {
+            color: #ff6b85;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 580px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 30px;
+            background: var(--harvard-red);
+            color: white;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--harvard-red);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: white;
+            color: var(--harvard-red);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(165, 28, 48, 0.4);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 30px;
+            background: transparent;
+            color: white;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        .hero-metrics {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem 4rem;
+            width: 100%;
+        }
+        .hero-metric {
+            padding: 1.5rem 2.5rem 1.5rem 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            margin-right: 2.5rem;
+        }
+        .hero-metric:last-child {
+            border-right: none;
+        }
+        .hero-metric .value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+        .hero-metric .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounceY 2.5s ease-in-out infinite;
+        }
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 38px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), transparent);
+        }
+        @keyframes bounceY {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* ─── BRAND STRIP ─── */
+        .brand-strip {
+            background: var(--harvard-dark);
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-strip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(165, 28, 48, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(165, 28, 48, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .brand-strip-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .brand-strip-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+        .brand-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .brand-logo-item {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color var(--transition);
+        }
+        .brand-logo-item:hover {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--harvard-red);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.25rem;
+        }
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--harvard-gray);
+            max-width: 540px;
+            line-height: 1.8;
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            background: var(--harvard-light);
+            position: relative;
+        }
+        #about::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(165, 28, 48, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        /* Subtle background pattern for about */
+        #about::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 30%, rgba(165, 28, 48, 0.02) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 3.5rem;
+        }
+        .about-img-stack {
+            position: relative;
+            height: 520px;
+        }
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 78%;
+            height: 85%;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        .about-img-secondary {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 55%;
+            height: 50%;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 5px solid var(--harvard-light);
+        }
+        .about-badge {
+            position: absolute;
+            top: 24px;
+            right: 0;
+            background: var(--harvard-red);
+            color: white;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        .about-badge .num {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+        }
+        .about-badge .txt {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.85;
+        }
+        .about-text {
+            padding-left: 1rem;
+        }
+        .about-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 2.5rem 0;
+        }
+        .about-fact {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            border-left: 3px solid var(--harvard-red);
+            transition: all var(--transition);
+        }
+        .about-fact:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+        .about-fact .af-num {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--harvard-dark);
+        }
+        .about-fact .af-label {
+            font-size: 12.5px;
+            color: var(--harvard-gray);
+            margin-top: 2px;
+        }
+
+        /* ─── SCHOOLS ─── */
+        #schools {
+            background: white;
+        }
+        .schools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 3.5rem;
+        }
+        .school-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            height: 280px;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .school-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .school-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .school-card:hover img {
+            transform: scale(1.08);
+        }
+        .school-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.1) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+        .school-abbr {
+            display: inline-block;
+            background: var(--harvard-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .school-name {
+            color: white;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+        .school-est {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+        }
+
+        /* ─── STATS ─── */
+        #stats {
+            background: var(--harvard-dark);
+            padding: 5.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        #stats::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(165, 28, 48, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(165, 28, 48, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        #stats .section-title {
+            color: white;
+        }
+        #stats .section-eyebrow {
+            color: #ff6b85;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 3.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-card {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.07);
+            text-align: center;
+            transition: background var(--transition);
+        }
+        .stat-card:last-child {
+            border-right: none;
+        }
+        .stat-card:hover {
+            background: rgba(165, 28, 48, 0.15);
+        }
+        .stat-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        .stat-number .suffix {
+            font-size: 1.4rem;
+            color: var(--harvard-red);
+        }
+        .stat-label {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.75rem;
+        }
+        .stat-desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 0.5rem;
+        }
+
+        /* ─── COURSES ─── */
+        #courses {
+            background: var(--harvard-light);
+        }
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 2.5rem 0;
+        }
+        .filter-btn {
+            padding: 9px 22px;
+            border-radius: 100px;
+            border: 1.5px solid var(--harvard-border);
+            background: white;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .filter-btn:hover {
+            border-color: var(--harvard-red);
+            color: var(--harvard-red);
+        }
+        .filter-btn.active {
+            background: var(--harvard-red);
+            border-color: var(--harvard-red);
+            color: white;
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+        .course-card {
+            border: 1px solid var(--harvard-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all var(--transition);
+            cursor: pointer;
+            background: white;
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+        }
+        .course-card.hidden {
+            display: none;
+        }
+        .course-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #eee;
+            transition: transform 0.5s ease;
+        }
+        .course-card:hover .course-img {
+            transform: scale(1.04);
+        }
+        .course-body {
+            padding: 1.4rem;
+        }
+        .course-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 10px;
+        }
+        .tag-engineering {
+            background: #e8f3ff;
+            color: #1a5fb4;
+        }
+        .tag-science {
+            background: #e6ffe8;
+            color: #1e7a1e;
+        }
+        .tag-arts {
+            background: #fff0e6;
+            color: #c05200;
+        }
+        .tag-management {
+            background: #f5e6ff;
+            color: #6a1b9a;
+        }
+        .tag-law {
+            background: #ffe6f0;
+            color: #880e4f;
+        }
+        .tag-media {
+            background: #e6f9ff;
+            color: #00838f;
+        }
+        .course-title {
+            font-size: 1.0rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--harvard-dark);
+        }
+        .course-desc {
+            font-size: 13px;
+            color: var(--harvard-gray);
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        .course-meta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .course-meta span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* ─── FACULTY ─── */
+        #faculty {
+            background: white;
+        }
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin-top: 3.5rem;
+        }
+        .faculty-card {
+            text-align: center;
+            transition: transform var(--transition);
+        }
+        .faculty-card:hover {
+            transform: translateY(-4px);
+        }
+        .faculty-img-wrap {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.25rem;
+            border: 4px solid var(--harvard-light);
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .faculty-card:hover .faculty-img-wrap {
+            border-color: var(--harvard-red);
+            box-shadow: 0 0 0 6px rgba(165, 28, 48, 0.1);
+        }
+        .faculty-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .faculty-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .faculty-dept {
+            font-size: 12.5px;
+            color: var(--harvard-red);
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .faculty-bio {
+            font-size: 13px;
+            color: var(--harvard-gray);
+            line-height: 1.65;
+        }
+        .faculty-awards {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .faculty-award {
+            background: var(--harvard-light);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--harvard-dark);
+        }
+
+        /* ─── GLOBAL IMPACT ─── */
+        #global {
+            background: var(--harvard-red);
+            padding: 5.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        #global::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 10% 30%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 70%, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        #global .section-eyebrow {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        #global .section-title {
+            color: white;
+        }
+        #global .section-sub {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .global-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 3.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .global-map-box {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 380px;
+            position: relative;
+        }
+        .global-map-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) saturate(0.4);
+        }
+        .global-map-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(165, 28, 48, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .global-map-overlay p {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 1rem;
+        }
+        .global-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .global-stat {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem 1.5rem;
+            transition: background var(--transition);
+        }
+        .global-stat:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .global-stat-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .global-stat-num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        .global-stat-label {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.65);
+            margin-top: 3px;
+        }
+
+        /* ─── ADMISSIONS ─── */
+        #admissions {
+            background: var(--harvard-light);
+        }
+        .admissions-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.4fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+        .fee-table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            background: white;
+        }
+        .fee-table th {
+            background: var(--harvard-dark);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .fee-table th:hover {
+            background: var(--harvard-red);
+        }
+        .fee-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--harvard-border);
+        }
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+        .fee-table tr:hover td {
+            background: var(--harvard-light);
+        }
+        .fee-table .highlight {
+            color: var(--harvard-red);
+            font-weight: 700;
+        }
+
+        .apply-steps {
+            margin-top: 2.5rem;
+        }
+        .apply-step {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--harvard-red);
+            color: white;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            font-weight: 700;
+            font-size: 14.5px;
+            margin-bottom: 4px;
+        }
+        .step-content p {
+            font-size: 13px;
+            color: var(--harvard-gray);
+            line-height: 1.65;
+        }
+
+        .admissions-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--harvard-border);
+        }
+        .admissions-form h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--harvard-border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            outline: none;
+            background: var(--harvard-light);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--harvard-red);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(165, 28, 48, 0.1);
+        }
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ─── FINANCIAL AID ─── */
+        #financial {
+            background: white;
+        }
+        .financial-hero {
+            background: linear-gradient(135deg, var(--harvard-dark), var(--harvard-red-dark));
+            border-radius: var(--radius);
+            padding: 4rem;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .financial-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 10% 50%, rgba(165, 28, 48, 0.20) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 50%, rgba(165, 28, 48, 0.10) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .financial-hero-text {
+            position: relative;
+            z-index: 1;
+        }
+        .financial-hero-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .financial-hero-text p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            font-size: 14.5px;
+            margin-bottom: 1.5rem;
+        }
+        .financial-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .financial-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            transition: background var(--transition);
+        }
+        .financial-card:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .financial-card .fc-icon {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .financial-card .fc-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        .financial-card .fc-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 4px;
+        }
+        .aid-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 2.5rem;
+        }
+        .aid-card {
+            border: 1px solid var(--harvard-border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: all var(--transition);
+        }
+        .aid-card:hover {
+            border-color: var(--harvard-red);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-3px);
+        }
+        .aid-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .aid-card h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .aid-card p {
+            font-size: 13.5px;
+            color: var(--harvard-gray);
+            line-height: 1.7;
+        }
+
+        /* ─── VIRTUAL TOUR CTA ─── */
+        #virtual-tour {
+            position: relative;
+            overflow: hidden;
+            background: var(--harvard-dark);
+            padding: 7rem 0;
+        }
+        .vt-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.6) 60%, rgba(10, 10, 10, 0.3) 100%),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&h=900&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .vt-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(165, 28, 48, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .vt-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+        .vt-content .section-eyebrow {
+            color: #ff6b85;
+        }
+        .vt-content .section-title {
+            color: white;
+            max-width: 600px;
+        }
+        .vt-content .section-sub {
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 2rem;
+        }
+        .vt-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 30px;
+            background: var(--harvard-gold);
+            color: var(--harvard-dark);
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--harvard-gold);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--harvard-gold);
+            transform: translateY(-2px);
+        }
+        .vt-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 4rem;
+        }
+        .vt-feature {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            transition: background var(--transition), transform var(--transition);
+        }
+        .vt-feature:hover {
+            background: rgba(255, 255, 255, 0.10);
+            transform: translateY(-3px);
+        }
+        .vt-feature .icon {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        .vt-feature h4 {
+            font-weight: 700;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+        .vt-feature p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        /* ─── GALLERY ─── */
+        #gallery {
+            background: var(--harvard-light);
+        }
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            gap: 16px;
+            margin-top: 3rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+        .gallery-item:nth-child(1) {
+            grid-column: 1/3;
+            grid-row: 1/3;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            min-height: 180px;
+        }
+        .gallery-item:nth-child(1) img {
+            min-height: 370px;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(165, 28, 48, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition);
+        }
+        .gallery-overlay span {
+            color: white;
+            font-size: 2.5rem;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay {
+            background: rgba(165, 28, 48, 0.5);
+        }
+        .gallery-item:hover .gallery-overlay span {
+            opacity: 1;
+        }
+
+        /* ─── LIGHTBOX ─── */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.93);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        #lightbox.open {
+            display: flex;
+        }
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        #lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        #lightbox-close:hover {
+            background: var(--harvard-red);
+        }
+        #lb-prev,
+        #lb-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        #lb-prev {
+            left: 1.5rem;
+        }
+        #lb-next {
+            right: 1.5rem;
+        }
+        #lb-prev:hover,
+        #lb-next:hover {
+            background: var(--harvard-red);
+        }
+
+        /* ─── CAMPUS LIFE ─── */
+        #campus {
+            background: white;
+        }
+        .campus-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--harvard-border);
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+        .campus-tab {
+            padding: 13px 26px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--harvard-gray);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all var(--transition);
+            background: none;
+            border-left: none;
+            border-top: none;
+            border-right: none;
+        }
+        .campus-tab.active {
+            color: var(--harvard-red);
+            border-bottom-color: var(--harvard-red);
+        }
+        .campus-tab:hover {
+            color: var(--harvard-dark);
+        }
+        .campus-panel {
+            display: none;
+        }
+        .campus-panel.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .campus-panel img {
+            width: 100%;
+            border-radius: var(--radius);
+            height: 350px;
+            object-fit: cover;
+            box-shadow: var(--shadow-md);
+        }
+        .campus-text h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+        .campus-text p {
+            color: var(--harvard-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 14px;
+        }
+        .campus-text ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .campus-text ul li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+        .campus-text ul li::before {
+            content: '✦';
+            color: var(--harvard-red);
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        /* ─── RESEARCH ─── */
+        #research {
+            background: var(--harvard-light);
+        }
+        .research-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 3.5rem;
+        }
+        .research-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            min-height: 320px;
+        }
+        .research-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .research-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.75rem;
+        }
+        .research-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: var(--harvard-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .research-title {
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .research-meta {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* ─── ALUMNI MARQUEE ─── */
+        #alumni {
+            background: var(--harvard-dark);
+            padding: 5.5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+        #alumni::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(165, 28, 48, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        #alumni .section-title {
+            color: white;
+        }
+        #alumni .section-eyebrow {
+            color: #ff6b85;
+        }
+        .alumni-marquee-wrap {
+            overflow: hidden;
+            margin-top: 3rem;
+            padding: 1rem 0;
+        }
+        .alumni-marquee {
+            display: flex;
+            gap: 2.5rem;
+            animation: marquee 38s linear infinite;
+            width: max-content;
+        }
+        .alumni-marquee:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        .alumni-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            width: 310px;
+            flex-shrink: 0;
+            transition: all var(--transition);
+        }
+        .alumni-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .alumni-stars {
+            color: var(--harvard-gold);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .alumni-quote {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.75;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .alumni-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .alumni-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ddd;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+        .alumni-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+        }
+        .alumni-role {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ─── RANKINGS ─── */
+        #rankings {
+            background: var(--harvard-dark);
+            padding: 5.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        #rankings .section-title {
+            color: white;
+        }
+        #rankings .section-eyebrow {
+            color: #ff6b85;
+        }
+        #rankings .section-sub {
+            color: rgba(255, 255, 255, 0.45);
+        }
+        .rankings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 3.5rem;
+        }
+        .ranking-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition);
+        }
+        .ranking-card:hover {
+            background: rgba(165, 28, 48, 0.2);
+            border-color: rgba(165, 28, 48, 0.35);
+            transform: translateY(-4px);
+        }
+        .ranking-org {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 1rem;
+        }
+        .ranking-num {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--harvard-red);
+            line-height: 1;
+        }
+        .ranking-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 8px;
+        }
+
+        /* ─── EVENTS ─── */
+        #events {
+            background: var(--harvard-light);
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 3.5rem;
+        }
+        .event-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--harvard-border);
+            transition: all var(--transition);
+        }
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .event-img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .event-card:hover .event-img {
+            transform: scale(1.05);
+        }
+        .event-body {
+            padding: 1.4rem;
+        }
+        .event-date {
+            display: inline-block;
+            background: var(--harvard-red);
+            color: white;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .event-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .event-desc {
+            font-size: 12.5px;
+            color: var(--harvard-gray);
+            line-height: 1.65;
+        }
+
+        /* ─── NEWS ─── */
+        #news {
+            background: white;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3.5rem;
+        }
+        .news-featured {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--harvard-border);
+        }
+        .news-featured img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+        .news-featured-body {
+            padding: 2rem;
+        }
+        .news-featured-body .news-cat {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--harvard-red);
+            margin-bottom: 10px;
+        }
+        .news-featured-body h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        .news-featured-body p {
+            font-size: 14px;
+            color: var(--harvard-gray);
+            line-height: 1.8;
+        }
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--harvard-border);
+        }
+        .news-item {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--harvard-border);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-item:hover {
+            background: var(--harvard-light);
+            padding-left: 1.75rem;
+        }
+        .news-item .ni-cat {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--harvard-red);
+            margin-bottom: 5px;
+        }
+        .news-item .ni-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--harvard-dark);
+            margin-bottom: 4px;
+        }
+        .news-item .ni-date {
+            font-size: 11.5px;
+            color: var(--harvard-gray);
+        }
+
+        /* ─── CONTACT ─── */
+        #contact {
+            background: var(--harvard-light);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3.5rem;
+        }
+        .contact-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--harvard-red);
+            color: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .contact-details h4 {
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        .contact-details p,
+        .contact-details a {
+            font-size: 13px;
+            color: var(--harvard-gray);
+            text-decoration: none;
+            display: block;
+            line-height: 1.7;
+        }
+        .contact-details a:hover {
+            color: var(--harvard-red);
+        }
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-placeholder iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .contact-form-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--harvard-border);
+        }
+        .contact-form-box h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ─── NEWSLETTER BANNER ─── */
+        #newsletter {
+            background: var(--harvard-red);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        #newsletter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .newsletter-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .newsletter-inner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+        .newsletter-inner p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+            margin-bottom: 2rem;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 13px 18px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            outline: none;
+        }
+        .newsletter-form input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        .btn-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            background: white;
+            color: var(--harvard-red);
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+        .btn-white:hover {
+            background: transparent;
+            color: white;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #050505;
+            padding: 5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--harvard-red), transparent);
+            opacity: 0.3;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .footer-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            margin-bottom: 1.25rem;
+        }
+        .footer-logo-text .flt-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        .footer-logo-text .flt-sub {
+            font-size: 9.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: 2px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.4);
+            max-width: 280px;
+            margin-bottom: 1.5rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all var(--transition);
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.35);
+        }
+        .social-link:hover {
+            border-color: var(--harvard-red);
+            background: var(--harvard-red);
+            color: white;
+        }
+        .footer-col h4 {
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.25rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color var(--transition);
+        }
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.25);
+            text-decoration: none;
+        }
+        .footer-bottom a:hover {
+            color: var(--harvard-red);
+        }
+        .footer-bottom .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ─── MODAL ─── */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(6px);
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            max-width: 560px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--harvard-light);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        .modal-close:hover {
+            background: var(--harvard-red);
+            color: white;
+        }
+
+        /* ─── BACK TO TOP ─── */
+        #back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--harvard-red);
+            color: white;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(165, 28, 48, 0.4);
+            transition: all var(--transition);
+        }
+        #back-top.visible {
+            display: flex;
+        }
+        #back-top:hover {
+            background: var(--harvard-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ─── REVEAL ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media(max-width:1100px) {
+            .schools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .faculty-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .global-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .global-map-box {
+                height: 260px;
+            }
+            .vt-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media(max-width:900px) {
+            .about-grid,
+            .admissions-grid,
+            .contact-grid,
+            .news-grid,
+            .financial-hero {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .courses-grid,
+            .events-grid,
+            .rankings-grid,
+            .stats-grid,
+            .research-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .campus-panel.active {
+                grid-template-columns: 1fr;
+            }
+            .campus-panel img {
+                height: 240px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .aid-types {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media(max-width:700px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-hamburger {
+                display: block;
+            }
+            .courses-grid,
+            .events-grid,
+            .rankings-grid,
+            .stats-grid,
+            .research-grid,
+            .schools-grid,
+            .faculty-grid,
+            .aid-types {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2.4rem;
+                letter-spacing: -1px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-img-stack {
+                height: 320px;
+            }
+            .vt-features {
+                grid-template-columns: 1fr 1fr;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        @media(max-width:480px) {
+            .hero-metric {
+                padding: 1rem 1.5rem 1rem 0;
+                margin-right: 1.5rem;
+            }
+            .hero-metric .value {
+                font-size: 1.6rem;
+            }
+            #fixed-logo {
+                padding: 5px 10px 5px 7px;
+            }
+            .fl-text .fl-name {
+                font-size: 11px;
+            }
+            .fl-text .fl-sub {
+                display: none;
+            }
+            .vt-features {
+                grid-template-columns: 1fr;
+            }
+            .financial-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .course-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        @media print {
+            #navbar,
+            .announce-bar,
+            #back-top,
+            .scroll-indicator,
+            .modal-backdrop,
+            #lightbox,
+            #fixed-logo {
+                display: none !important;
+            }
+            section {
+                padding: 2rem 0 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── PROFESSIONAL FIXED LOGO ─── -->
+    <a href="#home" id="fixed-logo" aria-label="Harvard University home">
+        <svg class="harvard-shield" width="36" height="42" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 0L0 7V21C0 31.5 8 39.5 18 42C28 39.5 36 31.5 36 21V7L18 0Z" fill="#A51C30"/>
+            <path d="M18 2.5L2 9V21C2 30.5 9.2 37.8 18 40C26.8 37.8 34 30.5 34 21V9L18 2.5Z" fill="#8a1929"/>
+            <rect x="7" y="12" width="8" height="6" rx="1" fill="white" opacity="0.92"/>
+            <rect x="7" y="12" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <rect x="7" y="14.5" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <rect x="14" y="18" width="8" height="6" rx="1" fill="white" opacity="0.92"/>
+            <rect x="14" y="18" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <rect x="14" y="20.5" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <rect x="21" y="12" width="8" height="6" rx="1" fill="white" opacity="0.92"/>
+            <rect x="21" y="12" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <rect x="21" y="14.5" width="8" height="1.5" fill="#A51C30" opacity="0.4"/>
+            <text x="18" y="34" text-anchor="middle" font-family="serif" font-size="5.5" font-weight="bold" fill="white" letter-spacing="0.8">VERITAS</text>
+        </svg>
+        <span class="fl-text">
+            <span class="fl-name">Harvard</span>
+            <span class="fl-sub">University</span>
+        </span>
+    </a>
+
+    <!-- ─── ANNOUNCEMENT BAR ─── -->
+    <div class="announce-bar">
+        Admissions 2025–26 Now Open &mdash; <a href="#admissions">Apply before January 1, 2026</a> &nbsp;|&nbsp; Early Action deadline: November 1, 2025
+    </div>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#schools" class="nav-link">Schools</a>
+                <a href="#courses" class="nav-link">Programs</a>
+                <a href="#research" class="nav-link">Research</a>
+                <a href="#admissions" class="nav-link">Admissions</a>
+                <a href="#financial" class="nav-link">Financial Aid</a>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#admissions" class="nav-cta">Apply Now &rarr;</a>
+            </div>
+            <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" class="nav-link" onclick="toggleMobileMenu()">About</a>
+            <a href="#schools" class="nav-link" onclick="toggleMobileMenu()">Schools</a>
+            <a href="#courses" class="nav-link" onclick="toggleMobileMenu()">Programs</a>
+            <a href="#research" class="nav-link" onclick="toggleMobileMenu()">Research</a>
+            <a href="#admissions" class="nav-link" onclick="toggleMobileMenu()">Admissions</a>
+            <a href="#financial" class="nav-link" onclick="toggleMobileMenu()">Financial Aid</a>
+            <a href="#events" class="nav-link" onclick="toggleMobileMenu()">Events</a>
+            <a href="#contact" class="nav-link" onclick="toggleMobileMenu()">Contact</a>
+            <a href="#admissions" class="nav-cta" style="text-align:center;margin-top:8px;" onclick="toggleMobileMenu()">Apply Now &rarr;</a>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">World's #1 University &middot; QS Rankings 2025</div>
+            <h1 class="hero-title">
+                Knowledge That <span class="accent">Shapes</span><br>the World
+            </h1>
+            <p class="hero-subtitle">
+                For over 385 years, Harvard has brought together the brightest minds to advance knowledge, foster critical inquiry, and prepare leaders who will change the world.
+            </p>
+            <div class="hero-actions">
+                <a href="#admissions" class="btn-primary">Apply Now &rarr;</a>
+                <a href="#virtual-tour" class="btn-outline">&#9654; Virtual Tour</a>
+                <a href="#courses" class="btn-outline">Explore Programs</a>
+            </div>
+        </div>
+        <div class="hero-metrics">
+            <div class="hero-metric">
+                <div class="value">21,000+</div>
+                <div class="label">Students Enrolled</div>
+            </div>
+            <div class="hero-metric">
+                <div class="value">100+</div>
+                <div class="label">Degree Programs</div>
+            </div>
+            <div class="hero-metric">
+                <div class="value">160+</div>
+                <div class="label">Nobel Laureates</div>
+            </div>
+            <div class="hero-metric">
+                <div class="value">97%</div>
+                <div class="label">Graduate Placement</div>
+            </div>
+            <div class="hero-metric">
+                <div class="value">$52B+</div>
+                <div class="label">Endowment</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">Scroll to explore</div>
+    </section>
+
+    <!-- ─── TRUSTED BY STRIP ─── -->
+    <div class="brand-strip">
+        <div class="brand-strip-inner">
+            <p class="brand-strip-label">Harvard alumni lead the world's most influential organizations</p>
+            <div class="brand-logos">
+                <span class="brand-logo-item">Microsoft</span>
+                <span class="brand-logo-item">Goldman Sachs</span>
+                <span class="brand-logo-item">McKinsey</span>
+                <span class="brand-logo-item">The World Bank</span>
+                <span class="brand-logo-item">NASA</span>
+                <span class="brand-logo-item">United Nations</span>
+                <span class="brand-logo-item">DeepMind</span>
+                <span class="brand-logo-item">The White House</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section id="about">
+        <div class="container">
+            <span class="section-eyebrow reveal">Who We Are</span>
+            <h2 class="section-title reveal">A Legacy of Excellence<br>Since 1636</h2>
+            <div class="about-grid">
+                <div class="about-img-stack reveal">
+                    <img class="about-img-main"
+                    src="https://images.unsplash.com/photo-1562774053-701939374585?w=900&h=700&fit=crop"
+                    alt="Harvard Campus">
+                    <img class="about-img-secondary"
+                    src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&h=400&fit=crop"
+                    alt="Harvard Library">
+                    <div class="about-badge">
+                        <span class="num">#1</span>
+                        <span class="txt">World Ranking</span>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <p style="font-size:15px;color:#555;line-height:1.85;margin-bottom:1.25rem;">
+                        Harvard University is a private Ivy League research university in Cambridge, Massachusetts. Founded in 1636, Harvard is the oldest institution of higher learning in the United States and one of the most prestigious in the world.
+                    </p>
+                    <p style="font-size:15px;color:#555;line-height:1.85;margin-bottom:1.5rem;">
+                        Harvard is organized into 12 degree-granting schools, including the Faculty of Arts and Sciences, Harvard Business School, Harvard Law School, Harvard Medical School, and the Harvard Graduate School of Education — each a leader in its field.
+                    </p>
+                    <div class="about-facts">
+                        <div class="about-fact">
+                            <div class="af-num">160+</div>
+                            <div class="af-label">Nobel Laureates</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="af-num">15</div>
+                            <div class="af-label">Libraries &middot; 20M Volumes</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="af-num">$52B+</div>
+                            <div class="af-label">Endowment Fund</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="af-num">400,000+</div>
+                            <div class="af-label">Living Alumni Worldwide</div>
+                        </div>
+                    </div>
+                    <a href="#admissions" class="btn-primary" style="display:inline-flex;margin-top:0.5rem;">Discover Harvard &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── HARVARD SCHOOLS ─── -->
+    <section id="schools">
+        <div class="container">
+            <span class="section-eyebrow reveal">12 Schools &amp; Faculties</span>
+            <h2 class="section-title reveal">World-Class Schools,<br>One University</h2>
+            <p class="section-sub reveal">Each Harvard school stands alone as a global leader. Together, they create an unmatched environment for cross-disciplinary discovery.</p>
+            <div class="schools-grid reveal">
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=400&fit=crop" alt="Business School">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HBS</span>
+                        <div class="school-name">Harvard Business School</div>
+                        <div class="school-est">Est. 1908 &middot; MBA · PhD</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=400&fit=crop" alt="Law School">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HLS</span>
+                        <div class="school-name">Harvard Law School</div>
+                        <div class="school-est">Est. 1817 &middot; JD · LLM · SJD</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop" alt="Medical School">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HMS</span>
+                        <div class="school-name">Harvard Medical School</div>
+                        <div class="school-est">Est. 1782 &middot; MD · PhD · MMSc</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Engineering">
+                    <div class="school-overlay">
+                        <span class="school-abbr">SEAS</span>
+                        <div class="school-name">School of Engineering &amp; Applied Sciences</div>
+                        <div class="school-est">Est. 1847 &middot; AB · SB · MS · PhD</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop" alt="Education">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HGSE</span>
+                        <div class="school-name">Graduate School of Education</div>
+                        <div class="school-est">Est. 1920 &middot; EdD · EdM · PhD</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Design">
+                    <div class="school-overlay">
+                        <span class="school-abbr">GSD</span>
+                        <div class="school-name">Graduate School of Design</div>
+                        <div class="school-est">Est. 1936 &middot; MArch · MDes · MLA</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://plus.unsplash.com/premium_photo-1680807869780-e0876a6f3cd5?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=400&fit=crop" alt="Public Health">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HSPH</span>
+                        <div class="school-name">T.H. Chan School of Public Health</div>
+                        <div class="school-est">Est. 1913 &middot; MPH · SM · DrPH</div>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <img src="https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=600&h=400&fit=crop" alt="Divinity">
+                    <div class="school-overlay">
+                        <span class="school-abbr">HKS</span>
+                        <div class="school-name">Kennedy School of Government</div>
+                        <div class="school-est">Est. 1936 &middot; MPP · MPM · PhD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section id="stats">
+        <div class="container">
+            <span class="section-eyebrow reveal" style="color:#ff6b85;">Harvard By The Numbers</span>
+            <h2 class="section-title reveal">Excellence Measured<br>in Every Dimension</h2>
+            <div class="stats-grid reveal">
+                <div class="stat-card">
+                    <span class="stat-icon">&#127891;</span>
+                    <div class="stat-number"><span class="counter" data-target="21000">0</span><span class="suffix">+</span></div>
+                    <div class="stat-label">Total Students</div>
+                    <div class="stat-desc">Undergrad &amp; graduate combined</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">&#128218;</span>
+                    <div class="stat-number"><span class="counter" data-target="100">0</span><span class="suffix">+</span></div>
+                    <div class="stat-label">Degree Programs</div>
+                    <div class="stat-desc">Spanning 12 schools &amp; faculties</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">&#127942;</span>
+                    <div class="stat-number"><span class="counter" data-target="389">0</span></div>
+                    <div class="stat-label">Years of Excellence</div>
+                    <div class="stat-desc">Founded 1636, Cambridge, MA</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">&#128188;</span>
+                    <div class="stat-number"><span class="counter" data-target="97">0</span><span class="suffix">%</span></div>
+                    <div class="stat-label">Placement Rate</div>
+                    <div class="stat-desc">Within 6 months of graduation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── COURSES ─── -->
+    <section id="courses">
+        <div class="container">
+            <span class="section-eyebrow reveal">Academic Programs</span>
+            <h2 class="section-title reveal">Degrees That Define<br>the Future</h2>
+            <p class="section-sub reveal">Choose from over 100 degree programs spanning humanities, sciences, engineering, business, law, medicine, and public policy.</p>
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" onclick="filterCourses('all',this)">All Programs</button>
+                <button class="filter-btn" onclick="filterCourses('engineering',this)">Engineering</button>
+                <button class="filter-btn" onclick="filterCourses('science',this)">Sciences</button>
+                <button class="filter-btn" onclick="filterCourses('arts',this)">Arts &amp; Humanities</button>
+                <button class="filter-btn" onclick="filterCourses('management',this)">Business</button>
+                <button class="filter-btn" onclick="filterCourses('law',this)">Law &amp; Policy</button>
+                <button class="filter-btn" onclick="filterCourses('media',this)">Design</button>
+            </div>
+            <div class="courses-grid" id="coursesGrid">
+                <div class="course-card" data-category="engineering">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=872&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="CS">
+                    <div class="course-body">
+                        <span class="course-tag tag-engineering">Engineering</span>
+                        <h3 class="course-title">Computer Science — AB/SB</h3>
+                        <p class="course-desc">Harvard's top-ranked CS program covers algorithms, AI, data science, and systems — preparing graduates for leadership in technology and research.</p>
+                        <div class="course-meta"><span>&#9203; 4 Years</span><span>&#128218; AB / SB / MS</span><span>&#127919; 200 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="management">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="MBA">
+                    <div class="course-body">
+                        <span class="course-tag tag-management">Business</span>
+                        <h3 class="course-title">MBA — Harvard Business School</h3>
+                        <p class="course-desc">The world's most renowned MBA program, known for the case method, leadership development, and a global network of alumni shaping industries.</p>
+                        <div class="course-meta"><span>&#9203; 2 Years</span><span>&#128218; MBA / PhD</span><span>&#127919; 400 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="science">
+                    <img class="course-img" src="https://plus.unsplash.com/premium_photo-1733306459429-072d73ef6e93?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="Biology">
+                    <div class="course-body">
+                        <span class="course-tag tag-science">Sciences</span>
+                        <h3 class="course-title">Molecular &amp; Cellular Biology</h3>
+                        <p class="course-desc">Explore the fundamentals of life through genetics, biochemistry, and cell biology. Research opportunities at Harvard Medical School and affiliated hospitals.</p>
+                        <div class="course-meta"><span>&#9203; 4 Years</span><span>&#128218; AB / PhD</span><span>&#127919; 120 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="law">
+                    <img class="course-img" src="https://plus.unsplash.com/premium_photo-1698084059560-9a53de7b816b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bGF3fGVufDB8fDB8fHwww=600&h=300&fit=crop" alt="Law">
+                    <div class="course-body">
+                        <span class="course-tag tag-law">Law &amp; Policy</span>
+                        <h3 class="course-title">JD — Harvard Law School</h3>
+                        <p class="course-desc">The premier law program in the world. Harvard Law graduates lead in the judiciary, government, and private practice with unmatched legal training.</p>
+                        <div class="course-meta"><span>&#9203; 3 Years</span><span>&#128218; JD / LLM</span><span>&#127919; 180 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="arts">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&h=300&fit=crop" alt="History">
+                    <div class="course-body">
+                        <span class="course-tag tag-arts">Arts &amp; Humanities</span>
+                        <h3 class="course-title">History &amp; Literature</h3>
+                        <p class="course-desc">An interdisciplinary program combining historical analysis and literary study — developing critical thinking and writing skills essential for any career.</p>
+                        <div class="course-meta"><span>&#9203; 4 Years</span><span>&#128218; AB / AM</span><span>&#127919; 80 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="media">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1574852859542-1b41217a7815?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="Design">
+                    <div class="course-body">
+                        <span class="course-tag tag-media">Design</span>
+                        <h3 class="course-title">MDes — Graduate School of Design</h3>
+                        <p class="course-desc">A cutting-edge program blending design thinking, technology, and environmental sustainability — preparing the next generation of urban planners and architects.</p>
+                        <div class="course-meta"><span>&#9203; 2 Years</span><span>&#128218; MDes / MArch</span><span>&#127919; 60 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="science">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&h=300&fit=crop" alt="Medicine">
+                    <div class="course-body">
+                        <span class="course-tag tag-science">Sciences</span>
+                        <h3 class="course-title">MD — Harvard Medical School</h3>
+                        <p class="course-desc">The leading medical school in the nation, offering a revolutionary curriculum that integrates clinical practice with cutting-edge research from day one.</p>
+                        <div class="course-meta"><span>&#9203; 4 Years</span><span>&#128218; MD / PhD</span><span>&#127919; 165 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="management">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop" alt="Finance">
+                    <div class="course-body">
+                        <span class="course-tag tag-management">Business</span>
+                        <h3 class="course-title">MS in Finance — HBS</h3>
+                        <p class="course-desc">A rigorous program combining financial theory with practical application — preparing students for leadership roles in investment banking, asset management, and fintech.</p>
+                        <div class="course-meta"><span>&#9203; 2 Years</span><span>&#128218; MS / MBA</span><span>&#127919; 100 seats</span></div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="law">
+                    <img class="course-img" src="https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=600&h=300&fit=crop" alt="Public Policy">
+                    <div class="course-body">
+                        <span class="course-tag tag-law">Law &amp; Policy</span>
+                        <h3 class="course-title">MPP — Harvard Kennedy School</h3>
+                        <p class="course-desc">Train the next generation of policy leaders with a rigorous curriculum in economics, political science, and leadership at the intersection of public service and impact.</p>
+                        <div class="course-meta"><span>&#9203; 2 Years</span><span>&#128218; MPP / MPM</span><span>&#127919; 220 seats</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FACULTY SPOTLIGHT ─── -->
+    <section id="faculty">
+        <div class="container">
+            <span class="section-eyebrow reveal">Faculty Spotlight</span>
+            <h2 class="section-title reveal">Learn From the World's<br>Foremost Thinkers</h2>
+            <p class="section-sub reveal">Harvard faculty includes Nobel Prize winners, MacArthur Fellows, Pulitzer Prize recipients, and pioneers across every field of human knowledge.</p>
+            <div class="faculty-grid reveal">
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&crop=face" alt="Faculty">
+                    </div>
+                    <div class="faculty-name">Prof. Richard Chen</div>
+                    <div class="faculty-dept">Artificial Intelligence</div>
+                    <div class="faculty-bio">Pioneer in machine learning and neural architecture. Led groundbreaking research on large language models and AI alignment.</div>
+                    <div class="faculty-awards">
+                        <span class="faculty-award">ACM Turing Award</span>
+                        <span class="faculty-award">NSF Fellow</span>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&crop=face" alt="Faculty">
+                    </div>
+                    <div class="faculty-name">Prof. Amara Williams</div>
+                    <div class="faculty-dept">Molecular Biology</div>
+                    <div class="faculty-bio">Nobel Laureate in Chemistry 2021. Her work on CRISPR gene-editing has opened new frontiers in treating hereditary diseases.</div>
+                    <div class="faculty-awards">
+                        <span class="faculty-award">Nobel Prize</span>
+                        <span class="faculty-award">Lasker Award</span>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" alt="Faculty">
+                    </div>
+                    <div class="faculty-name">Prof. David Okonkwo</div>
+                    <div class="faculty-dept">Economics &amp; Public Policy</div>
+                    <div class="faculty-bio">Former World Bank Chief Economist. His research on inclusive growth and development economics has influenced policy in 40+ countries.</div>
+                    <div class="faculty-awards">
+                        <span class="faculty-award">John Bates Clark Medal</span>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face" alt="Faculty">
+                    </div>
+                    <div class="faculty-name">Prof. Priya Nair</div>
+                    <div class="faculty-dept">Climate &amp; Environmental Science</div>
+                    <div class="faculty-bio">MacArthur Fellow and IPCC lead author. Her climate modeling work shapes international policy at COP summits globally.</div>
+                    <div class="faculty-awards">
+                        <span class="faculty-award">MacArthur Fellow</span>
+                        <span class="faculty-award">IPCC Lead Author</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── GLOBAL IMPACT ─── -->
+    <section id="global">
+        <div class="container">
+            <span class="section-eyebrow reveal">Global Reach</span>
+            <h2 class="section-title reveal">Harvard's Impact<br>Spans the Globe</h2>
+            <p class="section-sub reveal">Our students, faculty, and alumni are active in over 180 countries, tackling the world's greatest challenges across every sector.</p>
+            <div class="global-grid">
+                <div class="global-map-box reveal">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&h=500&fit=crop" alt="Global Map">
+                    <div class="global-map-overlay">
+                        <p>Alumni &amp; researchers active in<br><strong style="font-size:1.8rem;">180+ Countries</strong></p>
+                    </div>
+                </div>
+                <div class="global-stats reveal">
+                    <div class="global-stat">
+                        <span class="global-stat-icon">&#127758;</span>
+                        <div>
+                            <div class="global-stat-num">180+</div>
+                            <div class="global-stat-label">Countries with Harvard alumni presence</div>
+                        </div>
+                    </div>
+                    <div class="global-stat">
+                        <span class="global-stat-icon">&#127970;</span>
+                        <div>
+                            <div class="global-stat-num">12</div>
+                            <div class="global-stat-label">Global research and education centers</div>
+                        </div>
+                    </div>
+                    <div class="global-stat">
+                        <span class="global-stat-icon">&#128101;</span>
+                        <div>
+                            <div class="global-stat-num">24%</div>
+                            <div class="global-stat-label">International students from 150+ nations</div>
+                        </div>
+                    </div>
+                    <div class="global-stat">
+                        <span class="global-stat-icon">&#129309;</span>
+                        <div>
+                            <div class="global-stat-num">$1.2B+</div>
+                            <div class="global-stat-label">Annual global development research funding</div>
+                        </div>
+                    </div>
+                    <div class="global-stat">
+                        <span class="global-stat-icon">&#127891;</span>
+                        <div>
+                            <div class="global-stat-num">8</div>
+                            <div class="global-stat-label">U.S. Presidents among Harvard alumni</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ADMISSIONS ─── -->
+    <section id="admissions">
+        <div class="container">
+            <span class="section-eyebrow reveal">Admissions 2025–26</span>
+            <h2 class="section-title reveal">Join the Harvard<br>Community</h2>
+            <p class="section-sub reveal">Harvard is among the most selective universities in the world, admitting students who demonstrate exceptional intellectual potential, creativity, and leadership.</p>
+            <div class="admissions-grid">
+                <div class="reveal">
+                    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">How to Apply</h3>
+                    <div class="apply-steps">
+                        <div class="apply-step">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <h4>Create Your Account</h4>
+                                <p>Register on the Harvard Common Application portal to begin your journey.</p>
+                            </div>
+                        </div>
+                        <div class="apply-step">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <h4>Prepare Your Materials</h4>
+                                <p>Transcripts, test scores (optional), letters of recommendation, and personal essays.</p>
+                            </div>
+                        </div>
+                        <div class="apply-step">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <h4>Submit Your Application</h4>
+                                <p>Early Action: November 1 &middot; Regular Decision: January 1, 2026.</p>
+                            </div>
+                        </div>
+                        <div class="apply-step">
+                            <div class="step-num">4</div>
+                            <div class="step-content">
+                                <h4>Await Your Decision</h4>
+                                <p>EA decisions released mid-December; RD decisions released late March.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="font-size:1.1rem;font-weight:700;margin:2rem 0 1rem;">Program Fees</h3>
+                    <div class="fee-table-wrap">
+                        <table class="fee-table" id="feeTable">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable(0)">Program &#8597;</th>
+                                    <th onclick="sortTable(1)">Duration &#8597;</th>
+                                    <th onclick="sortTable(2)">Annual Fee &#8597;</th>
+                                    <th onclick="sortTable(3)">Seats &#8597;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Computer Science</td><td>4 Years</td><td class="highlight">$59,950</td><td>200</td></tr>
+                                <tr><td>MBA — HBS</td><td>2 Years</td><td class="highlight">$73,440</td><td>400</td></tr>
+                                <tr><td>Molecular Biology</td><td>4 Years</td><td class="highlight">$59,950</td><td>120</td></tr>
+                                <tr><td>JD — Law School</td><td>3 Years</td><td class="highlight">$68,000</td><td>180</td></tr>
+                                <tr><td>History &amp; Literature</td><td>4 Years</td><td class="highlight">$59,950</td><td>80</td></tr>
+                                <tr><td>MDes — Design</td><td>2 Years</td><td class="highlight">$52,600</td><td>60</td></tr>
+                                <tr><td>MD — Medical School</td><td>4 Years</td><td class="highlight">$67,000</td><td>165</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="admissions-form reveal">
+                    <h3>Request Information</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label>First Name *</label><input type="text" placeholder="First name"></div>
+                        <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Last name"></div>
+                    </div>
+                    <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@email.com"></div>
+                    <div class="form-group"><label>Country of Origin *</label>
+                        <select>
+                            <option value="">Select country...</option>
+                            <option>United States</option><option>India</option><option>China</option>
+                            <option>United Kingdom</option><option>Canada</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Intended Program *</label>
+                        <select>
+                            <option value="">Select program...</option>
+                            <option>Computer Science</option><option>MBA — HBS</option>
+                            <option>Molecular Biology</option><option>JD — Law School</option>
+                            <option>MD — Medical School</option><option>MDes — Design</option>
+                            <option>MPP — Kennedy School</option><option>EdD — Education</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Application Type</label>
+                        <select>
+                            <option>Early Action (Nov 1)</option>
+                            <option>Regular Decision (Jan 1)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Message</label>
+                        <textarea placeholder="Tell us about yourself and your goals..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="submitApplication()" style="width:100%;justify-content:center;margin-top:0.5rem;">Submit Request &rarr;</button>
+                    <p style="font-size:12px;color:var(--harvard-gray);margin-top:12px;text-align:center;">We respond within 1–2 business days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FINANCIAL AID ─── -->
+    <section id="financial">
+        <div class="container">
+            <span class="section-eyebrow reveal">Financial Aid</span>
+            <h2 class="section-title reveal">Harvard is Affordable<br>for Every Family</h2>
+            <p class="section-sub reveal">Harvard's need-blind admissions and robust financial aid program ensure that no admitted student is prevented from attending due to financial constraints.</p>
+            <div class="financial-hero reveal">
+                <div class="financial-hero-text">
+                    <h3>100% of Demonstrated Financial Need is Met</h3>
+                    <p>Harvard is one of the few universities in the world that meets 100% of every student's demonstrated financial need — with no student loans required. More than 55% of Harvard students receive financial aid.</p>
+                    <a href="#contact" class="btn-white">Learn About Aid Options &rarr;</a>
+                </div>
+                <div class="financial-cards">
+                    <div class="financial-card">
+                        <span class="fc-icon">&#128176;</span>
+                        <div class="fc-num">55%</div>
+                        <div class="fc-label">Students Receive Financial Aid</div>
+                    </div>
+                    <div class="financial-card">
+                        <span class="fc-icon">&#127968;</span>
+                        <div class="fc-num">$0</div>
+                        <div class="fc-label">Family Contribution Under $85K Income</div>
+                    </div>
+                    <div class="financial-card">
+                        <span class="fc-icon">&#128203;</span>
+                        <div class="fc-num">100%</div>
+                        <div class="fc-label">Need Demonstrated is Met</div>
+                    </div>
+                    <div class="financial-card">
+                        <span class="fc-icon">&#127881;</span>
+                        <div class="fc-num">$53K+</div>
+                        <div class="fc-label">Average Aid Package Per Year</div>
+                    </div>
+                </div>
+            </div>
+            <div class="aid-types reveal">
+                <div class="aid-card">
+                    <span class="aid-card-icon">&#127941;</span>
+                    <h4>Merit Scholarships</h4>
+                    <p>Recognizing exceptional academic achievement, leadership, and community impact with full and partial merit-based scholarships across all programs.</p>
+                </div>
+                <div class="aid-card">
+                    <span class="aid-card-icon">&#129309;</span>
+                    <h4>Need-Based Grants</h4>
+                    <p>No-loan financial aid packages for families of all income levels. Grants do not need to be repaid, ensuring graduates start careers debt-free.</p>
+                </div>
+                <div class="aid-card">
+                    <span class="aid-card-icon">&#128188;</span>
+                    <h4>Fellowship Programs</h4>
+                    <p>Research fellowships, teaching assistantships, and industry-sponsored fellowships provide funding and hands-on experience throughout your degree.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── VIRTUAL TOUR CTA ─── -->
+    <section id="virtual-tour">
+        <div class="vt-bg"></div>
+        <div class="vt-content">
+            <span class="section-eyebrow reveal">Explore Campus</span>
+            <h2 class="section-title reveal">Experience Harvard<br>Before You Arrive</h2>
+            <p class="section-sub reveal">Take an immersive 360&deg; virtual tour of our historic Cambridge campus — from the iconic Widener Library to state-of-the-art research labs and student residences.</p>
+            <div class="vt-actions reveal">
+                <a href="#" class="btn-gold">&#9654;&nbsp; Start Virtual Tour</a>
+                <a href="#contact" class="btn-outline">Schedule Campus Visit</a>
+            </div>
+            <div class="vt-features reveal">
+                <div class="vt-feature">
+                    <span class="icon">&#128218;</span>
+                    <h4>Historic Libraries</h4>
+                    <p>Explore the Widener, Houghton, and Lamont libraries — holding 20 million+ volumes.</p>
+                </div>
+                <div class="vt-feature">
+                    <span class="icon">&#128300;</span>
+                    <h4>Research Centers</h4>
+                    <p>Tour world-class labs in genomics, AI, climate science, and quantum computing.</p>
+                </div>
+                <div class="vt-feature">
+                    <span class="icon">&#127944;</span>
+                    <h4>Athletics Facilities</h4>
+                    <p>Harvard competes in 42 varsity sports. Tour the stadium, pools, and training centers.</p>
+                </div>
+                <div class="vt-feature">
+                    <span class="icon">&#127963;</span>
+                    <h4>Student Housing</h4>
+                    <p>See the 12 undergraduate Houses and graduate residence halls that shape community life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PHOTO GALLERY ─── -->
+    <section id="gallery">
+        <div class="container">
+            <span class="section-eyebrow reveal">Campus Gallery</span>
+            <h2 class="section-title reveal">A University Like<br>No Other</h2>
+            <div class="gallery-masonry reveal">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900&h=700&fit=crop" alt="Harvard Campus">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&h=400&fit=crop" alt="Harvard Building">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=400&fit=crop" alt="Harvard Students">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=600&h=400&fit=crop" alt="Research Lab">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="https://plus.unsplash.com/premium_photo-1682141246821-57da8410a1ec?q=80&w=935&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=400&fit=crop" alt="Science Lab">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    <img src="https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=600&h=400&fit=crop" alt="Lecture Hall">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Tech Lab">
+                    <div class="gallery-overlay"><span>+</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── LIGHTBOX ─── -->
+    <div id="lightbox" onclick="handleLbClick(event)">
+        <img id="lb-img" src="" alt="Gallery">
+        <button id="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+        <button id="lb-prev" onclick="lbNav(-1,event)">&#8592;</button>
+        <button id="lb-next" onclick="lbNav(1,event)">&#8594;</button>
+    </div>
+
+    <!-- ─── CAMPUS LIFE ─── -->
+    <section id="campus">
+        <div class="container">
+            <span class="section-eyebrow reveal">Campus Life</span>
+            <h2 class="section-title reveal">More Than an<br>Education</h2>
+            <p class="section-sub reveal">Harvard life extends far beyond the classroom — a vibrant community of thinkers, creators, athletes, and changemakers.</p>
+            <div class="campus-tabs">
+                <button class="campus-tab active" onclick="showTab('housing',this)">Housing</button>
+                <button class="campus-tab" onclick="showTab('dining',this)">Dining</button>
+                <button class="campus-tab" onclick="showTab('arts',this)">Arts &amp; Culture</button>
+                <button class="campus-tab" onclick="showTab('athletics',this)">Athletics</button>
+                <button class="campus-tab" onclick="showTab('innovation',this)">Innovation</button>
+            </div>
+            <div id="tab-housing" class="campus-panel active">
+                <img src="https://plus.unsplash.com/premium_photo-1680721445448-33ed9d682c3a?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=800&h=500&fit=crop" alt="Housing">
+                <div class="campus-text">
+                    <h3>12 Residential Houses</h3>
+                    <p>All undergraduates live in one of Harvard's 12 residential Houses — each a self-contained community with tutors, dining, libraries, and social spaces. The House system shapes lifelong friendships and intellectual bonds.</p>
+                    <ul>
+                        <li>All-inclusive housing guaranteed for 4 years</li>
+                        <li>Resident tutors available for academic support</li>
+                        <li>House master-organized cultural events year-round</li>
+                        <li>Historic architecture, modern amenities</li>
+                        <li>Proximity to classes, libraries, and labs</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="tab-dining" class="campus-panel">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=500&fit=crop" alt="Dining">
+                <div class="campus-text">
+                    <h3>World-Class Dining Halls</h3>
+                    <p>Harvard's dining program is renowned for its quality, variety, and sustainability — serving thousands of students daily across its residential houses and dining halls with locally sourced, seasonal ingredients.</p>
+                    <ul>
+                        <li>All dietary preferences accommodated</li>
+                        <li>150+ menu items daily, seasonal rotation</li>
+                        <li>Sustainability-certified kitchens</li>
+                        <li>Late-night and weekend dining options</li>
+                        <li>Guest dining and social events</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="tab-arts" class="campus-panel">
+                <img src="https://images.unsplash.com/photo-1614107069775-236a67980e12?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=800&h=500&fit=crop" alt="Arts">
+                <div class="campus-text">
+                    <h3>Arts, Museums &amp; Culture</h3>
+                    <p>Harvard's arts ecosystem is among the richest in the world — from the Harvard Art Museums to the American Repertory Theater, with over 400 student performing arts groups.</p>
+                    <ul>
+                        <li>Harvard Art Museums: 250,000+ works in collection</li>
+                        <li>American Repertory Theater — Tony-winning productions</li>
+                        <li>400+ student music, theater &amp; dance groups</li>
+                        <li>The Loeb Drama Center on campus</li>
+                        <li>Annual arts grants for student projects</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="tab-athletics" class="campus-panel">
+                <img src="https://images.unsplash.com/photo-1628779238951-be2c9f2a59f4?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=800&h=500&fit=crop" alt="Athletics">
+                <div class="campus-text">
+                    <h3>42 Varsity Sports</h3>
+                    <p>Harvard fields more varsity athletic teams than almost any university in the country. Harvard athletes compete at the highest levels while maintaining their academic excellence — the true definition of a student-athlete.</p>
+                    <ul>
+                        <li>42 varsity sports — largest NCAA Division I program</li>
+                        <li>State-of-the-art athletic facilities across campus</li>
+                        <li>60+ intramural and club sports programs</li>
+                        <li>Historic Harvard Stadium, built in 1903</li>
+                        <li>Olympic athletes trained at Harvard</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="tab-innovation" class="campus-panel">
+                <img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=837&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=800&h=500&fit=crop" alt="Innovation">
+                <div class="campus-text">
+                    <h3>Harvard Innovation Labs</h3>
+                    <p>The Harvard Innovation Labs (i-lab) is a vibrant hub of entrepreneurial activity — where students from across all schools collaborate to build ventures that solve real-world problems.</p>
+                    <ul>
+                        <li>i-lab: 800+ student ventures per year</li>
+                        <li>Office of Technology Development: 200+ patents annually</li>
+                        <li>Access to Cambridge and Boston startup ecosystems</li>
+                        <li>Connections to leading VC firms and mentors</li>
+                        <li>Harvard alumni have founded 60+ Fortune 500 companies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── RESEARCH ─── -->
+    <section id="research">
+        <div class="container">
+            <span class="section-eyebrow reveal">Research Excellence</span>
+            <h2 class="section-title reveal">Pushing the Boundaries<br>of Human Knowledge</h2>
+            <p class="section-sub reveal">Harvard invests over $1 billion annually in research across every discipline — from quantum computing and genomics to climate change and social policy.</p>
+            <div class="research-grid reveal">
+                <div class="research-card">
+                    <img src="https://plus.unsplash.com/premium_photo-1683120963435-6f9355d4a776?q=80&w=363&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=900&h=200&fit=crop" alt="AI Research">
+                    <div class="research-overlay">
+                        <span class="research-tag">Artificial Intelligence</span>
+                        <div class="research-title">Harvard AI Initiative: Responsible AI Systems for Global Challenges</div>
+                        <div class="research-meta">Prof. Richard Chen &middot; Published Nature, 2025</div>
+                    </div>
+                </div>
+                <div class="research-card">
+                    <img src="https://images.unsplash.com/photo-1643780668909-580822430155?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=600&h=400&fit=crop" alt="Bio Research">
+                    <div class="research-overlay">
+                        <span class="research-tag">Genomics</span>
+                        <div class="research-title">CRISPR 3.0: Next-Generation Gene Therapy</div>
+                        <div class="research-meta">HMS &middot; $120M NIH Grant</div>
+                    </div>
+                </div>
+                <div class="research-card">
+                    <img src="https://images.unsplash.com/photo-1584266463340-53b684c6ee9c?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=400&fit=crop" alt="Climate Research">
+                    <div class="research-overlay">
+                        <span class="research-tag">Climate Science</span>
+                        <div class="research-title">Global Carbon Capture Modeling Initiative</div>
+                        <div class="research-meta">Harvard Center for the Environment &middot; 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ALUMNI TESTIMONIALS ─── -->
+    <section id="alumni">
+        <div class="container">
+            <span class="section-eyebrow reveal" style="color:#ff6b85;">Alumni Voices</span>
+            <h2 class="section-title reveal" style="color:white;">What Harvard Alumni<br>Say About Their Journey</h2>
+        </div>
+        <div class="alumni-marquee-wrap">
+            <div class="alumni-marquee">
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard didn't just give me a degree — it gave me a lens through which to see every problem as solvable. The collaborative culture here is unlike anything I've experienced in industry."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni1/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Dr. Priya Sharma</div><div class="alumni-role">CTO, DeepMind &middot; Class of 2012</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"The resources at Harvard — from the i-lab to the startup ecosystem — gave me everything I needed to turn a dorm-room idea into a company that now employs 500 people."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni2/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Marcus Chen</div><div class="alumni-role">Founder &amp; CEO, Cerebral AI &middot; Class of 2015</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Business School transformed how I think about leadership. The global network of alumni opens doors that no other institution can match."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni3/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Amara Osei</div><div class="alumni-role">Managing Director, BlackRock &middot; MBA 2009</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Doing research at Harvard as an international student was a transformative experience. The environment where every question is welcomed changed how I approach science entirely."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni4/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Elena Kowalski</div><div class="alumni-role">Professor of Physics, ETH Zürich &middot; PhD 2017</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Kennedy School gave me the tools to think systemically about policy problems. Three years later I was advising the Secretary-General of the United Nations."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni5/80/80" alt="Alumni">
+                        <div><div class="alumni-name">James Adeyemi</div><div class="alumni-role">UN Senior Policy Advisor &middot; MPP 2014</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Law shaped my career in ways I couldn't have imagined. The Socratic method and case studies taught me to argue clearly, think fast, and never accept the first answer."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni6/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Sarah Whitmore</div><div class="alumni-role">Partner, Sullivan &amp; Cromwell &middot; JD 2008</div></div>
+                    </div>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard didn't just give me a degree — it gave me a lens through which to see every problem as solvable. The collaborative culture here is unlike anything I've experienced in industry."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni1/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Dr. Priya Sharma</div><div class="alumni-role">CTO, DeepMind &middot; Class of 2012</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"The resources at Harvard — from the i-lab to the startup ecosystem — gave me everything I needed to turn a dorm-room idea into a company that now employs 500 people."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni2/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Marcus Chen</div><div class="alumni-role">Founder &amp; CEO, Cerebral AI &middot; Class of 2015</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Business School transformed how I think about leadership. The global network of alumni opens doors that no other institution can match."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni3/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Amara Osei</div><div class="alumni-role">Managing Director, BlackRock &middot; MBA 2009</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Doing research at Harvard as an international student was a transformative experience. The environment where every question is welcomed changed how I approach science entirely."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni4/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Elena Kowalski</div><div class="alumni-role">Professor of Physics, ETH Zürich &middot; PhD 2017</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Kennedy School gave me the tools to think systemically about policy problems. Three years later I was advising the Secretary-General of the United Nations."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni5/80/80" alt="Alumni">
+                        <div><div class="alumni-name">James Adeyemi</div><div class="alumni-role">UN Senior Policy Advisor &middot; MPP 2014</div></div>
+                    </div>
+                </div>
+                <div class="alumni-card">
+                    <div class="alumni-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="alumni-quote">"Harvard Law shaped my career in ways I couldn't have imagined. The Socratic method and case studies taught me to argue clearly, think fast, and never accept the first answer."</p>
+                    <div class="alumni-author">
+                        <img class="alumni-avatar" src="https://picsum.photos/seed/alumni6/80/80" alt="Alumni">
+                        <div><div class="alumni-name">Sarah Whitmore</div><div class="alumni-role">Partner, Sullivan &amp; Cromwell &middot; JD 2008</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── RANKINGS ─── -->
+    <section id="rankings">
+        <div class="container">
+            <span class="section-eyebrow reveal" style="color:#ff6b85;">Global Recognition</span>
+            <h2 class="section-title reveal">Consistently Ranked<br>the World's Best</h2>
+            <p class="section-sub reveal">Year after year, Harvard tops the world's most respected university rankings across every discipline and measure of excellence.</p>
+            <div class="rankings-grid reveal">
+                <div class="ranking-card">
+                    <div class="ranking-org">QS World Rankings</div>
+                    <div class="ranking-num">#1</div>
+                    <div class="ranking-label">Global University 2025</div>
+                </div>
+                <div class="ranking-card">
+                    <div class="ranking-org">Times Higher Education</div>
+                    <div class="ranking-num">#2</div>
+                    <div class="ranking-label">World University Rankings</div>
+                </div>
+                <div class="ranking-card">
+                    <div class="ranking-org">US News &amp; World Report</div>
+                    <div class="ranking-num">#1</div>
+                    <div class="ranking-label">US National Universities</div>
+                </div>
+                <div class="ranking-card">
+                    <div class="ranking-org">Forbes</div>
+                    <div class="ranking-num">#1</div>
+                    <div class="ranking-label">Best Value College</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── EVENTS ─── -->
+    <section id="events">
+        <div class="container">
+            <span class="section-eyebrow reveal">Upcoming Events</span>
+            <h2 class="section-title reveal">What's Happening<br>at Harvard</h2>
+            <div class="events-grid">
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=300&fit=crop" alt="Open House">
+                    <div class="event-body">
+                        <span class="event-date">Oct 12, 2025</span>
+                        <h3 class="event-title">Harvard Fall Open House &amp; Campus Tours</h3>
+                        <p class="event-desc">Prospective students and families are invited for a comprehensive look at academic programs, dorm life, and research opportunities.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1563461660947-507ef49e9c47?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="HackHarvard">
+                    <div class="event-body">
+                        <span class="event-date">Oct 18–19, 2025</span>
+                        <h3 class="event-title">HackHarvard 2025 — Annual Hackathon</h3>
+                        <p class="event-desc">24 hours of hacking, mentorship from top engineers, and $50,000 in prizes. Open to undergraduate students globally.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="Commencement">
+                    <div class="event-body">
+                        <span class="event-date">Jun 6, 2026</span>
+                        <h3 class="event-title">Commencement Ceremony 2026</h3>
+                        <p class="event-desc">Harvard's 375th Commencement at Tercentenary Theatre. Graduates and their families celebrate this milestone together.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="Research Symposium">
+                    <div class="event-body">
+                        <span class="event-date">Nov 7–8, 2025</span>
+                        <h3 class="event-title">Harvard Research Symposium 2025</h3>
+                        <p class="event-desc">Annual showcase of groundbreaking research from across Harvard's 12 schools, featuring student and faculty presentations.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1761897190222-d222d88851c9?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="Alumni Weekend">
+                    <div class="event-body">
+                        <span class="event-date">May 29–Jun 1, 2026</span>
+                        <h3 class="event-title">Alumni Weekend &amp; Reunion 2026</h3>
+                        <p class="event-desc">A weekend-long celebration for Harvard graduates to reconnect with classmates, professors, and the Cambridge community.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <img class="event-img" src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dw=600&h=300&fit=crop" alt="AI Conference">
+                    <div class="event-body">
+                        <span class="event-date">Dec 3–5, 2025</span>
+                        <h3 class="event-title">Harvard AI &amp; Society Conference</h3>
+                        <p class="event-desc">Leading researchers, policymakers, and industry leaders convene to discuss the future of AI governance and responsible innovation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── NEWS ─── -->
+    <section id="news">
+        <div class="container">
+            <span class="section-eyebrow reveal">News &amp; Updates</span>
+            <h2 class="section-title reveal">Latest from Harvard</h2>
+            <div class="news-grid reveal">
+                <div class="news-featured">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&h=400&fit=crop" alt="Harvard News">
+                    <div class="news-featured-body">
+                        <div class="news-cat">Research &middot; AI</div>
+                        <h3>Harvard Researchers Develop New Method to Train AI on Less Data, Reducing Environmental Footprint</h3>
+                        <p>A team from the Harvard Data Science Initiative has published a landmark paper in Nature demonstrating a training paradigm that achieves state-of-the-art performance using 10x less computational power.</p>
+                        <a href="#" class="btn-primary" style="display:inline-flex;margin-top:1.25rem;">Read Full Story &rarr;</a>
+                    </div>
+                </div>
+                <div class="news-list">
+                    <div class="news-item">
+                        <div class="ni-cat">Climate &middot; Energy</div>
+                        <div class="ni-title">Harvard Center Secures $200M for Climate Research Initiative</div>
+                        <div class="ni-date">September 28, 2025</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="ni-cat">Admissions</div>
+                        <div class="ni-title">Harvard Makes Test-Optional Policy Permanent for All Applicants</div>
+                        <div class="ni-date">September 15, 2025</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="ni-cat">Awards</div>
+                        <div class="ni-title">Three Harvard Faculty Named 2025 MacArthur Fellows</div>
+                        <div class="ni-date">September 10, 2025</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="ni-cat">Student Life</div>
+                        <div class="ni-title">Harvard Breaks Ground on New Student Health and Wellness Center</div>
+                        <div class="ni-date">August 30, 2025</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="ni-cat">Innovation</div>
+                        <div class="ni-title">Harvard Spinoff Receives FDA Breakthrough Designation for AI Cancer Tool</div>
+                        <div class="ni-date">August 20, 2025</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="ni-cat">Research</div>
+                        <div class="ni-title">Harvard and MIT Partner on $500M Quantum Computing Research Initiative</div>
+                        <div class="ni-date">August 5, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact">
+        <div class="container">
+            <span class="section-eyebrow reveal">Get In Touch</span>
+            <h2 class="section-title reveal">We're Here to Help</h2>
+            <p class="section-sub reveal">Whether you're a prospective student, researcher, or community partner — we want to hear from you.</p>
+            <div class="contact-grid">
+                <div class="reveal">
+                    <div class="map-placeholder">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2948.014892018024!2d-71.09282908454455!3d42.36082097918642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e370a5cb30cc5f%3A0xc53a8d6d6d8d5c6b!2sHarvard%20University!5e0!3m2!1sen!2sus!4v1679000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128205;</div>
+                        <div class="contact-details">
+                            <h4>Campus Address</h4>
+                            <p>Massachusetts Hall, Cambridge, MA 02138, USA</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128222;</div>
+                        <div class="contact-details">
+                            <h4>Main Telephone</h4>
+                            <a href="tel:+16174951000">+1 (617) 495-1000</a>
+                            <a href="tel:+16174951551">Admissions: +1 (617) 495-1551</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#9993;&#65039;</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:admissions@harvard.edu">admissions@harvard.edu</a>
+                            <a href="mailto:info@harvard.edu">info@harvard.edu</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">&#128336;</div>
+                        <div class="contact-details">
+                            <h4>Office Hours</h4>
+                            <p>Monday – Friday: 9:00 AM – 5:00 PM EST<br>Saturday: 10:00 AM – 2:00 PM EST</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-box reveal">
+                    <h3>Send Us a Message</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label>First Name *</label><input type="text" id="cfname" placeholder="Your first name"></div>
+                        <div class="form-group"><label>Last Name *</label><input type="text" id="clname" placeholder="Your last name"></div>
+                    </div>
+                    <div class="form-group"><label>Email Address *</label><input type="email" id="cemail" placeholder="your@email.com"></div>
+                    <div class="form-group"><label>Phone Number</label><input type="tel" id="cphone" placeholder="+1 (555) 000-0000"></div>
+                    <div class="form-group"><label>Subject *</label>
+                        <select id="csubject">
+                            <option value="">Select a subject...</option>
+                            <option>Undergraduate Admissions</option>
+                            <option>Graduate Admissions</option>
+                            <option>Financial Aid</option>
+                            <option>Research Collaboration</option>
+                            <option>Alumni Affairs</option>
+                            <option>Media Inquiry</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Message *</label><textarea id="cmessage" placeholder="How can we help you?"></textarea></div>
+                    <button class="btn-primary" onclick="submitContact()" style="width:100%;justify-content:center;margin-top:0.5rem;">Send Message &rarr;</button>
+                    <p style="font-size:12px;color:var(--harvard-gray);margin-top:12px;text-align:center;">We typically respond within 1–2 business days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── NEWSLETTER ─── -->
+    <section id="newsletter">
+        <div class="newsletter-inner">
+            <h2>Stay Connected with Harvard</h2>
+            <p>Get the latest news, research breakthroughs, and upcoming events delivered to your inbox.</p>
+            <div class="newsletter-form">
+                <input type="email" id="nlEmail" placeholder="Enter your email address...">
+                <button class="btn-white" onclick="subscribeNewsletter()">Subscribe &rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo-wrap" aria-label="Harvard University home">
+                        <svg width="42" height="50" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 0L0 7V21C0 31.5 8 39.5 18 42C28 39.5 36 31.5 36 21V7L18 0Z" fill="#A51C30"/>
+                            <path d="M18 2.5L2 9V21C2 30.5 9.2 37.8 18 40C26.8 37.8 34 30.5 34 21V9L18 2.5Z" fill="#8a1929"/>
+                            <rect x="7" y="12" width="8" height="6" rx="1" fill="white" opacity="0.9"/>
+                            <rect x="14" y="18" width="8" height="6" rx="1" fill="white" opacity="0.9"/>
+                            <rect x="21" y="12" width="8" height="6" rx="1" fill="white" opacity="0.9"/>
+                            <text x="18" y="34" text-anchor="middle" font-family="serif" font-size="5.5" font-weight="bold" fill="white" letter-spacing="0.8">VERITAS</text>
+                        </svg>
+                        <div class="footer-logo-text">
+                            <div class="flt-name">Harvard</div>
+                            <div class="flt-sub">University &middot; Est. 1636</div>
+                        </div>
+                    </a>
+                    <p>Harvard is dedicated to advancing knowledge and educating students in science, technology, humanities, and other areas that will best serve the nation and the world.</p>
+                    <div class="social-links">
+                        <a class="social-link" href="https://x.com/Harvard" target="_blank" title="X (Twitter)">&#120143;</a>
+                        <a class="social-link" href="https://www.linkedin.com/school/harvard-university/" target="_blank" title="LinkedIn">in</a>
+                        <a class="social-link" href="https://www.youtube.com/Harvard" target="_blank" title="YouTube">&#9654;</a>
+                        <a class="social-link" href="https://www.instagram.com/harvard/" target="_blank" title="Instagram">&#11835;</a>
+                        <a class="social-link" href="https://www.facebook.com/Harvard" target="_blank" title="Facebook">f</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Academics</h4>
+                    <ul>
+                        <li><a href="#courses">All Programs</a></li>
+                        <li><a href="#schools">Harvard Schools</a></li>
+                        <li><a href="#courses">Engineering</a></li>
+                        <li><a href="#courses">Business School</a></li>
+                        <li><a href="#courses">Law School</a></li>
+                        <li><a href="#courses">Medical School</a></li>
+                        <li><a href="#courses">Graduate Studies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Campus</h4>
+                    <ul>
+                        <li><a href="#campus">Student Life</a></li>
+                        <li><a href="#campus">Housing</a></li>
+                        <li><a href="#campus">Dining</a></li>
+                        <li><a href="#campus">Athletics</a></li>
+                        <li><a href="#campus">Arts &amp; Culture</a></li>
+                        <li><a href="#gallery">Photo Gallery</a></li>
+                        <li><a href="#virtual-tour">Virtual Tour</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#admissions">Apply Now</a></li>
+                        <li><a href="#financial">Financial Aid</a></li>
+                        <li><a href="#faculty">Faculty</a></li>
+                        <li><a href="#research">Research</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Harvard University. All rights reserved. Cambridge, MA 02138.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Sitemap</a>
+                    <a href="#">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── MODALS ─── -->
+    <div class="modal-backdrop" id="successModal">
+        <div class="modal-box" style="text-align:center;padding:3rem;">
+            <button class="modal-close" onclick="closeModal('successModal')">&#10005;</button>
+            <div style="font-size:3.5rem;margin-bottom:1rem;">&#127891;</div>
+            <h2 style="font-size:1.7rem;font-weight:800;margin-bottom:0.75rem;">Thank You!</h2>
+            <p style="color:var(--harvard-gray);margin-bottom:2rem;line-height:1.75;" id="successMsg">Your message has been received. We will be in touch within 1–2 business days.</p>
+            <button class="btn-primary" onclick="closeModal('successModal')" style="margin:0 auto;display:inline-flex;">Back to Harvard &rarr;</button>
+        </div>
+    </div>
+
+    <!-- ─── BACK TO TOP ─── -->
+    <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
+
+    <script>
+        // ─── GALLERY ───
+        const galleryImgs = [
+            'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1532094349884-543559c0f8df?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=1200&h=800&fit=crop',
+            'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=800&fit=crop',
+        ];
+        let lbIdx = 0;
+
+        function openLightbox(i) {
+            lbIdx = i;
+            document.getElementById('lb-img').src = galleryImgs[i];
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function lbNav(dir, e) {
+            e && e.stopPropagation();
+            lbIdx = (lbIdx + dir + galleryImgs.length) % galleryImgs.length;
+            document.getElementById('lb-img').src = galleryImgs[lbIdx];
+        }
+
+        function handleLbClick(e) {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'ArrowRight') lbNav(1);
+        });
+
+        // ─── COURSE FILTER ───
+        function filterCourses(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.classList.toggle('hidden', cat !== 'all' && card.dataset.category !== cat);
+            });
+        }
+
+        // ─── CAMPUS TABS ───
+        function showTab(tab, btn) {
+            document.querySelectorAll('.campus-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.campus-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        // ─── NAVBAR SCROLL ───
+        const navbar = document.getElementById('navbar');
+        const backTop = document.getElementById('back-top');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            backTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        // ─── MOBILE MENU ───
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // ─── COUNTER ───
+        function animateCounter(el) {
+            const target = +el.dataset.target;
+            const step = Math.ceil(target / 60);
+            let current = 0;
+            const timer = setInterval(() => {
+                current = Math.min(current + step, target);
+                el.textContent = target >= 10000 ? (current / 1000).toFixed(0) + ',000' : current;
+                if (current >= target) {
+                    el.textContent = target >= 10000 ? target.toLocaleString() : target;
+                    clearInterval(timer);
+                }
+            }, 20);
+        }
+
+        // ─── REVEAL ON SCROLL ───
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('stats-grid')) {
+                        entry.target.querySelectorAll('.counter').forEach(animateCounter);
+                    }
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => revealObs.observe(el));
+
+        // ─── TABLE SORT ───
+        let sortDir = 1;
+
+        function sortTable(col) {
+            const tbody = document.querySelector('#feeTable tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            rows.sort((a, b) => {
+                let aVal = a.cells[col].textContent.replace(/[$,+]/g, '');
+                let bVal = b.cells[col].textContent.replace(/[$,+]/g, '');
+                const aNum = parseFloat(aVal);
+                const bNum = parseFloat(bVal);
+                if (!isNaN(aNum) && !isNaN(bNum)) return (aNum - bNum) * sortDir;
+                return aVal.localeCompare(bVal) * sortDir;
+            });
+            sortDir *= -1;
+            rows.forEach(r => tbody.appendChild(r));
+        }
+
+        // ─── MODALS ───
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function showSuccess(msg) {
+            document.getElementById('successMsg').textContent = msg;
+            document.getElementById('successModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function submitContact() {
+            const name = document.getElementById('cfname').value.trim();
+            const email = document.getElementById('cemail').value.trim();
+            const subject = document.getElementById('csubject').value;
+            const message = document.getElementById('cmessage').value.trim();
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            showSuccess('Thank you, ' + name + '! Your message has been received. Our team will respond within 1–2 business days.');
+            ['cfname', 'clname', 'cemail', 'cphone', 'csubject', 'cmessage'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        }
+
+        function submitApplication() {
+            showSuccess('Your application request has been submitted! Harvard Admissions will contact you shortly with next steps.');
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('nlEmail').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            showSuccess('You\'ve successfully subscribed to Harvard News &amp; Updates! Watch your inbox for the latest from Cambridge.');
+            document.getElementById('nlEmail').value = '';
+        }
+
+        // ─── ACTIVE NAV LINK ───
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => navObs.observe(s));
+    </script>
+</body>
+</html>
